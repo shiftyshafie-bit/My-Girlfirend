@@ -47,7 +47,8 @@
   will-change: transform;
 }
 
-    /************ FLOWER POSITIONS ************/
+    /***************************************************** FLOWER POSITIONS **************************************************/
+    
 .f1  { top: 5%; left: 8%; width: 45px; }
 .f2  { top: 12%; left: 75%; width: 55px; }
 .f3  { top: 20%; left: 35%; width: 38px; }
@@ -68,9 +69,10 @@
 .f18 { top: 25%; left: 15%; width: 42px; }
 .f19 { top: 95%; left: 45%; width: 48px; }
 .f20 { top: 48%; left: 95%; width: 35px; }
+    /***************************************************** FLOWER POSITIONS **************************************************/
 
     
-    /************ FLOWING ANIMATION ************/
+    /***************************************************** FLOWING ANIMATION  **************************************************/
     @keyframes floatAround {
   0% {
     transform: translate(0, 0) rotate(0deg);
@@ -92,8 +94,9 @@
     transform: translate(-45px, 60px) rotate(-25deg);
   }
 }
+      /***************************************************** FLOWING ANIMATION  **************************************************/
 
-    /* DIFFERENT FLOWER SPEEDS */
+      /************************************************ DIFFERENT FLOWER SPEEDS **********************************************/
 .f1  { animation-duration: 12s; animation-delay: -2s; }
 .f2  { animation-duration: 17s; animation-delay: -8s; }
 .f3  { animation-duration: 14s; animation-delay: -5s; }
@@ -114,8 +117,9 @@
 .f18 { animation-duration: 20s; animation-delay: -6s; }
 .f19 { animation-duration: 13s; animation-delay: -10s; }
 .f20 { animation-duration: 18s; animation-delay: -4s; }
+    /************************************************ DIFFERENT FLOWER SPEEDS **********************************************/
 
-    /* Table Content */
+    /************************************************ Table Content **********************************************/
     .navigation {
   max-width: 700px;
   margin: 35px auto;
@@ -147,9 +151,10 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+    /************************************************ Table Content **********************************************/
 
-    
-/* VINYL MUSIC PLAYER */
+
+    /************************************************ INYL MUSIC PLAYER **********************************************/
 .music-player {
   background: #f5efe5;
   color: #796c5b;
@@ -244,6 +249,7 @@
   margin-top: 20px;
   accent-color: #899b7d;
 }
+    /************************************************ INYL MUSIC PLAYER **********************************************/
 
   </style>
 </head>
@@ -313,7 +319,7 @@
 </div>
 
   
-<!-- VINYL MUSIC PLAYER -->
+<!------------------------------------------------------ VINYL MUSIC PLAYER -------------------------------------------->
 <div class="music-player">
 
   <div class="vinyl" id="vinyl">
@@ -339,6 +345,7 @@
   <audio id="song" src="./our-song.mp3" controls preload="metadata"></audio>
 
 </div>
+  <!------------------------------------------------------ VINYL MUSIC PLAYER -------------------------------------------->
 
 
 
@@ -375,6 +382,8 @@
 
     // Run the counter
     updateCounter();
+     
+    
 
 
     
