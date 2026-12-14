@@ -112,6 +112,39 @@
 .f18 { animation-duration: 20s; animation-delay: -6s; }
 .f19 { animation-duration: 13s; animation-delay: -10s; }
 .f20 { animation-duration: 18s; animation-delay: -4s; }
+
+    /* Table Content */
+    .navigation {
+  max-width: 700px;
+  margin: 35px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-button {
+  background: #f5efe5;
+  color: #796c5b;
+  text-decoration: none;
+  text-align: center;
+  padding: 18px 8px;
+  border-radius: 15px;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.nav-button:hover {
+  background: #e9dccb;
+  transform: translateY(-5px);
+}
+
+@media (max-width: 600px) {
+  .navigation {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
   </style>
 </head>
 
@@ -158,6 +191,26 @@
     <p>And I'd choose to meet you all over again.</p>
 
   </div>
+<!----------------------------------------------------------- Heaer table  ---------------------------------------->
+  <div class="navigation">
+
+  <a href="memories.html" class="nav-button">
+    Our Memories ♡
+  </a>
+
+  <a href="videos.html" class="nav-button">
+     Vlogs ♡
+  </a>
+
+  <a href="letters.html" class="nav-button">
+     Letters ♡
+  </a>
+
+  <a href="playlist.html" class="nav-button">
+    Our Playlist ♡
+  </a>
+
+</div>
 
 
   <!------------ JAVASCRIPT / COUNTER FUNCTION ------------>
