@@ -394,6 +394,242 @@
   transform: scale(1.06);
 }
 
+ /* ================= LOVE LETTER ENVELOPE ================= */
+
+#letterScreen {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 99998;
+
+  display: none;
+
+  justify-content: center;
+
+  align-items: center;
+
+  flex-direction: column;
+
+  background: linear-gradient(135deg, #dce8d5, #f8f5ec, #e5eddf);
+
+}
+
+#letterScreen.show {
+
+  display: flex;
+
+}
+
+.envelope-wrapper {
+
+  position: relative;
+
+  cursor: pointer;
+
+  animation: envelopeAppear 1s ease;
+
+}
+
+@keyframes envelopeAppear {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(40px) scale(0.8);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+
+  }
+
+}
+
+.envelope {
+
+  position: relative;
+
+  width: 300px;
+
+  height: 190px;
+
+  background: #e8d8bd;
+
+  border-radius: 5px;
+
+  box-shadow: 0 15px 35px rgba(80,70,50,0.2);
+
+}
+
+.envelope::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  border-left: 150px solid transparent;
+
+  border-right: 150px solid transparent;
+
+  border-top: 110px solid #d5c09f;
+
+  transform-origin: top;
+
+  transition: transform 0.8s ease;
+
+  z-index: 3;
+
+}
+
+.envelope.open::before {
+
+  transform: rotateX(180deg);
+
+  z-index: 0;
+
+}
+
+.envelope::after {
+
+  content: "♡";
+
+  position: absolute;
+
+  top: 75px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  background: #a76e68;
+
+  color: white;
+
+  width: 38px;
+
+  height: 38px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 23px;
+
+  z-index: 4;
+
+  transition: opacity 0.4s;
+
+}
+
+.envelope.open::after {
+
+  opacity: 0;
+
+}
+
+.envelope-text {
+
+  color: #796c5b;
+
+  margin-top: 30px;
+
+  font-size: 16px;
+
+  letter-spacing: 1px;
+
+}
+
+/* LETTER */
+
+.letter {
+
+  position: absolute;
+
+  width: 260px;
+
+  height: 0;
+
+  background: #fffdf6;
+
+  left: 20px;
+
+  bottom: 10px;
+
+  overflow: hidden;
+
+  padding: 0 20px;
+
+  box-sizing: border-box;
+
+  transition: height 1s ease, bottom 1s ease;
+
+  z-index: 2;
+
+  border-radius: 4px;
+
+  text-align: center;
+
+  color: #796c5b;
+
+}
+
+.envelope.open .letter {
+
+  height: 340px;
+
+  bottom: 100px;
+
+  padding: 25px 20px;
+
+}
+
+.letter h2 {
+
+  font-family: Georgia, serif;
+
+  font-weight: normal;
+
+  color: #9b7860;
+
+  font-size: 23px;
+
+}
+
+.letter p {
+
+  font-family: Georgia, serif;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+
+}
+
+.letter .signature {
+
+  margin-top: 25px;
+
+  font-style: italic;
+
+}
+
+/* ================= END LOVE LETTER ================= */
+
   </style>
 </head>
 
@@ -413,6 +649,68 @@
     <button onclick="unlockWebsite()">Unlock ♡</button>
   </div>
 </div>
+
+  <!-- LOVE LETTER SCREEN -->
+
+<div id="letterScreen">
+
+  <div class="envelope-wrapper" onclick="openLetter()">
+
+    <div class="envelope" id="envelope">
+
+      <div class="letter">
+
+        <h2>To My Favourite Person ♡</h2>
+
+        <p>
+
+          My love,
+
+          <br><br>
+
+          I made this little universe just for us.
+
+          Every memory, every picture and every moment
+
+          means more to me than words can explain.
+
+          <br><br>
+
+          Thank you for being part of my life.
+
+          Here's to many more memories together.
+
+          <br><br>
+
+          I love you. ♡
+
+        </p>
+
+        <p class="signature">
+
+          Forever yours ♡
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <p class="envelope-text" id="envelopeText">
+
+      A little letter for you ♡
+
+      <br>
+
+      (Click to open)
+
+    </p>
+
+  </div>
+
+</div>
+
+  
    
 <div class="polaroids">
   <img src="photo1.png" class="p1">
@@ -614,13 +912,35 @@ song.addEventListener("ended", () => {
 
   
 <script>
+
 function unlockWebsite() {
+
   const answer = document.getElementById("secretAnswer").value.trim().toLowerCase();
 
   if (answer === "gepuk") {
+
     document.getElementById("lockScreen").classList.add("unlocked");
+
+    setTimeout(() => {
+
+      document.getElementById("letterScreen").classList.add("show");
+
+    }, 1200);
+
   }
+
 }
+
+function openLetter() {
+
+  const envelope = document.getElementById("envelope");
+
+  envelope.classList.add("open");
+
+  document.getElementById("envelopeText").textContent = "♡ A little something from me to you ♡";
+
+}
+
 </script>
 
 
