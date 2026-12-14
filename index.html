@@ -250,12 +250,53 @@
   accent-color: #899b7d;
 }
     /************************************************ INYL MUSIC PLAYER **********************************************/
+.polaroids {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
 
+.polaroids img {
+  position: absolute;
+  width: 90px;
+  padding: 6px 6px 20px;
+  background: #fffdf7;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  animation: polaroidFloat 6s ease-in-out infinite alternate;
+}
+
+/* Floating animation */
+@keyframes polaroidFloat {
+  from {
+    transform: translateY(0px) rotate(-8deg);
+  }
+  to {
+    transform: translateY(-20px) rotate(8deg);
+  }
+}
   </style>
 </head>
 
 
 <body>
+   
+  <div class="polaroids">
+  <img src="02 #1 Waterfall Date.png">
+  <img src="03 #3 WAG.png">
+  <img src="04 #4 Great Seperation.png">
+  <img src="05 #5 Open House.png">
+  <img src="07 #6 World Cup @ NZ.png">
+  <img src="08 #7 Fishing 1st time!.png">
+  <img src="09 #8 Golf Date.png">
+  <img src="10 #9 First EVER Flowers.png">
+  <img src="11 #10 Matching.png">
+  <img src="12 #11 ILY.png">
+  <img src="13 #12 Groceries Date.png">
+  <img src="14 #13 Renew IC Date.png">
+  <img src="15 #14 First Stadium Match.png">
+</div>
 
   <!------------------------------------------------------ MAIN CONTENT / HTML ----------------------------------------------------->
 <div class="flowers">
