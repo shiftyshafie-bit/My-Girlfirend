@@ -410,9 +410,9 @@
 
   align-items: center;
 
-  flex-direction: column;
+  background: rgba(30, 35, 25, 0.55);
 
-  background: linear-gradient(135deg, #dce8d5, #f8f5ec, #e5eddf);
+  backdrop-filter: blur(4px);
 
 }
 
@@ -428,7 +428,7 @@
 
   cursor: pointer;
 
-  animation: envelopeAppear 1s ease;
+  animation: envelopeAppear 0.8s ease;
 
 }
 
@@ -438,7 +438,7 @@
 
     opacity: 0;
 
-    transform: translateY(40px) scale(0.8);
+    transform: translateY(30px) scale(0.85);
 
   }
 
@@ -464,7 +464,7 @@
 
   border-radius: 5px;
 
-  box-shadow: 0 15px 35px rgba(80,70,50,0.2);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
 
 }
 
@@ -544,11 +544,13 @@
 
 .envelope-text {
 
-  color: #796c5b;
+  color: #fffaf0;
 
   margin-top: 30px;
 
-  font-size: 16px;
+  font-size: 15px;
+
+  text-align: center;
 
   letter-spacing: 1px;
 
@@ -628,6 +630,44 @@
 
 }
 
+/* CLOSE BUTTON */
+
+.close-letter {
+
+  position: absolute;
+
+  top: -45px;
+
+  right: -5px;
+
+  background: #f5efe5;
+
+  color: #796c5b;
+
+  border: none;
+
+  border-radius: 50%;
+
+  width: 35px;
+
+  height: 35px;
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  z-index: 10;
+
+  transition: 0.3s;
+
+}
+
+.close-letter:hover {
+
+  transform: scale(1.1);
+
+}
+
 /* ================= END LOVE LETTER ================= */
 
   </style>
@@ -654,9 +694,11 @@
 
 <div id="letterScreen">
 
-  <div class="envelope-wrapper" onclick="openLetter()">
+  <div class="envelope-wrapper">
 
-    <div class="envelope" id="envelope">
+    <button class="close-letter" onclick="closeLetter(event)">×</button>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
 
       <div class="letter">
 
@@ -910,8 +952,7 @@ song.addEventListener("ended", () => {
 
   </script>
 
-  
-<script>
+  <script>
 
 function unlockWebsite() {
 
@@ -921,7 +962,7 @@ function unlockWebsite() {
 
     document.getElementById("lockScreen").classList.add("unlocked");
 
-    setTimeout(() => {
+    setTimeout(function() {
 
       document.getElementById("letterScreen").classList.add("show");
 
@@ -933,23 +974,33 @@ function unlockWebsite() {
 
 function openLetter() {
 
-  const envelope = document.getElementById("envelope");
+  document.getElementById("envelope").classList.add("open");
 
-  envelope.classList.add("open");
+  document.getElementById("envelopeText").innerHTML =
 
-  document.getElementById("envelopeText").textContent = "♡ A little something from me to you ♡";
+    "My love, <br><br> I made this little universe just for us. Thank you for being part of my life. ❤️";
+
+}
+
+function closeLetter(event) {
+
+  event.stopPropagation();
+
+  document.getElementById("letterScreen").classList.remove("show");
+
+  document.getElementById("envelope").classList.remove("open");
+
+  document.getElementById("envelopeText").innerHTML =
+
+    "Click to open your letter ❤️";
 
 }
 
 </script>
 
-
   
 
-
-
   
-
 
 
   </body>
