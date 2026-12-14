@@ -35,11 +35,12 @@
       z-index: 0;
     }
 
-    .flower {
+   .flower {
   position: absolute;
   width: 45px;
   opacity: 0.8;
-  animation: float 7s ease-in-out infinite;
+  animation: floatAround 12s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
     /************ FLOWER POSITIONS ************/
@@ -53,15 +54,49 @@
 .f8 { top: 92%; right: 25%; width: 40px; }
 
     /************ FLOWING ANIMATION ************/
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0) rotate(-8deg);
-      }
+    @keyframes floatAround {
+  0% {
+    transform: translate(0, 0) rotate(-15deg);
+  }
 
-      50% {
-        transform: translateY(-15px) rotate(8deg);
-      }
-    }
+  25% {
+    transform: translate(35px, -45px) rotate(15deg);
+  }
+
+  50% {
+    transform: translate(-25px, -85px) rotate(-10deg);
+  }
+
+  75% {
+    transform: translate(40px, -35px) rotate(20deg);
+  }
+
+  100% {
+    transform: translate(-20px, 20px) rotate(-15deg);
+  }
+}
+
+    /* DIFFERENT FLOWER SPEEDS */
+.f1  { animation-duration: 9s; }
+.f2  { animation-duration: 13s; }
+.f3  { animation-duration: 11s; }
+.f4  { animation-duration: 15s; }
+.f5  { animation-duration: 10s; }
+.f6  { animation-duration: 14s; }
+.f7  { animation-duration: 12s; }
+.f8  { animation-duration: 8s; }
+.f9  { animation-duration: 16s; }
+.f10 { animation-duration: 11s; }
+.f11 { animation-duration: 14s; }
+.f12 { animation-duration: 9s; }
+.f13 { animation-duration: 13s; }
+.f14 { animation-duration: 10s; }
+.f15 { animation-duration: 15s; }
+.f16 { animation-duration: 12s; }
+.f17 { animation-duration: 8s; }
+.f18 { animation-duration: 14s; }
+.f19 { animation-duration: 11s; }
+.f20 { animation-duration: 16s; }
   </style>
 </head>
 
@@ -71,14 +106,26 @@
   <!------------------------------------------------------ MAIN CONTENT / HTML ----------------------------------------------------->
 <div class="flowers">
 
-  <img src="Anthurium.png" class="flower f1">
-  <img src="Anthurium.png" class="flower f2">
-  <img src="Anthurium.png" class="flower f3">
-  <img src="Anthurium.png" class="flower f4">
-  <img src="Anthurium.png" class="flower f5">
-  <img src="Anthurium.png" class="flower f6">
-  <img src="Anthurium.png" class="flower f7">
-  <img src="Anthurium.png" class="flower f8">
+  <img src="images/Anthurium.png" class="flower f1">
+  <img src="images/Anthurium.png" class="flower f2">
+  <img src="images/Anthurium.png" class="flower f3">
+  <img src="images/Anthurium.png" class="flower f4">
+  <img src="images/Anthurium.png" class="flower f5">
+  <img src="images/Anthurium.png" class="flower f6">
+  <img src="images/Anthurium.png" class="flower f7">
+  <img src="images/Anthurium.png" class="flower f8">
+  <img src="images/Anthurium.png" class="flower f9">
+  <img src="images/Anthurium.png" class="flower f10">
+  <img src="images/Anthurium.png" class="flower f11">
+  <img src="images/Anthurium.png" class="flower f12">
+  <img src="images/Anthurium.png" class="flower f13">
+  <img src="images/Anthurium.png" class="flower f14">
+  <img src="images/Anthurium.png" class="flower f15">
+  <img src="images/Anthurium.png" class="flower f16">
+  <img src="images/Anthurium.png" class="flower f17">
+  <img src="images/Anthurium.png" class="flower f18">
+  <img src="images/Anthurium.png" class="flower f19">
+  <img src="images/Anthurium.png" class="flower f20">
 
 </div>
   <!----------------------------------------------------------- DAYS SINCE WE BECAME OFFICIAL ---------------------------------------->
