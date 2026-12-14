@@ -477,9 +477,9 @@
 
     <h2>The Day Our Story Began ♡</h2>
 
-    <h1 id="days">0</h1>
+    <h1 id="timeTogether">00 : 00 : 00</h1>
 
-    <p>Days Since We Became Official</p>
+      <p>Years : Months : Days</p>
 
     <p>And I'd choose to meet you all over again.</p>
 
@@ -540,36 +540,60 @@
   <script>
 
     // Date we became official
-    const firstMet = new Date("2025-11-30");
 
-    // Function to calculate the number of days
-    function updateCounter() {
+const firstMet = new Date(2025, 11, 30);
 
-      const today = new Date();
+// Function to calculate years, months and days
 
-      const start = Date.UTC(
-        firstMet.getFullYear(),
-        firstMet.getMonth(),
-        firstMet.getDate()
-      );
+function updateCounter() {
 
-      const current = Date.UTC(
-        today.getFullYear(),
-        today.getMonth(),
-        today.getDate()
-      );
+  const today = new Date();
 
-      const days = Math.floor(
-        (current - start) / (1000 * 60 * 60 * 24)
-      );
+  let years = today.getFullYear() - firstMet.getFullYear();
 
-      // Display the calculated number
-      document.getElementById("days").textContent = days;
-    }
+  let months = today.getMonth() - firstMet.getMonth();
 
-    // Run the counter
-    updateCounter();
-     
+  let days = today.getDate() - firstMet.getDate();
+
+  if (days < 0) {
+
+    months--;
+
+    days += new Date(
+
+      today.getFullYear(),
+
+      today.getMonth(),
+
+      0
+
+    ).getDate();
+
+  }
+
+  if (months < 0) {
+
+    years--;
+
+    months += 12;
+
+  }
+
+  const format = (number) =>
+
+    String(number).padStart(2, "0");
+
+  document.getElementById("timeTogether").textContent =
+
+    `${format(years)} : ${format(months)} : ${format(days)}`;
+
+}
+
+// Run the counter
+
+updateCounter();
+
+
     
 
 
