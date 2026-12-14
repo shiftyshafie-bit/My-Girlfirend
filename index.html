@@ -145,6 +145,104 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+    
+/* VINYL MUSIC PLAYER */
+.music-player {
+  background: #f5efe5;
+  color: #796c5b;
+  max-width: 380px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 22px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 8px 25px rgba(121,108,91,0.10);
+}
+
+.vinyl {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  margin: 0 auto 22px;
+  background: repeating-radial-gradient(
+    circle,
+    #30332d 0px,
+    #30332d 3px,
+    #41443c 4px,
+    #30332d 6px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin 5s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl.playing {
+  animation-play-state: running;
+}
+
+.vinyl-label {
+  width: 55px;
+  height: 55px;
+  background: #a7b49a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5efe5;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.music-player h3 {
+  font-weight: normal;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.music-player p {
+  font-size: 12px;
+  color: #a18e70;
+  margin-bottom: 18px;
+}
+
+.music-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.music-controls button {
+  background: none;
+  border: none;
+  color: #796c5b;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.music-controls .play-btn {
+  background: #a7b49a;
+  color: white;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.music-player input[type="range"] {
+  width: 100%;
+  margin-top: 20px;
+  accent-color: #899b7d;
+}
+
   </style>
 </head>
 
@@ -182,11 +280,11 @@
 
     <p>A LITTLE REMINDER OF US</p>
 
-    <h2>The day our story began ♡</h2>
+    <h2>The Day Our Story Began ♡</h2>
 
     <h1 id="days">0</h1>
 
-    <p>days since we became official</p>
+    <p>Days Since We Became Official</p>
 
     <p>And I'd choose to meet you all over again.</p>
 
@@ -211,6 +309,36 @@
   </a>
 
 </div>
+
+  
+<!-- VINYL MUSIC PLAYER -->
+<div class="music-player">
+
+  <div class="vinyl" id="vinyl">
+    <div class="vinyl-label">♡</div>
+  </div>
+
+  <h3>Our Little Song</h3>
+  <p>A little melody for us ♡</p>
+
+  <div class="music-controls">
+
+    <button onclick="changeTime(-10)">↶</button>
+
+    <button class="play-btn" id="playBtn"
+    onclick="toggleMusic()">▶</button>
+
+    <button onclick="changeTime(10)">↷</button>
+
+  </div>
+
+  <input type="range" id="progress"
+  value="0" min="0" max="100">
+
+  <audio id="song" src="music/our-song.mp3"></audio>
+
+</div>
+
 
 
   <!------------ JAVASCRIPT / COUNTER FUNCTION ------------>
@@ -246,6 +374,58 @@
 
     // Run the counter
     updateCounter();
+
+
+    
+const song = document.getElementById("song");
+const vinyl = document.getElementById("vinyl");
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+
+function toggleMusic() {
+
+  if (song.paused) {
+    song.play().then(() => {
+      vinyl.classList.add("playing");
+      playBtn.textContent = "Ⅱ";
+    }).catch(error => {
+      console.log("Unable to play music:", error);
+    });
+  } else {
+    song.pause();
+    vinyl.classList.remove("playing");
+    playBtn.textContent = "▶";
+  }
+
+}
+
+function changeTime(seconds) {
+  if (Number.isFinite(song.duration)) {
+    song.currentTime = Math.max(
+      0,
+      Math.min(song.duration, song.currentTime + seconds)
+    );
+  }
+}
+
+song.addEventListener("timeupdate", () => {
+  if (Number.isFinite(song.duration)) {
+    progress.value = (song.currentTime / song.duration) * 100;
+  }
+});
+
+progress.addEventListener("input", () => {
+  if (Number.isFinite(song.duration)) {
+    song.currentTime = (progress.value / 100) * song.duration;
+  }
+});
+
+song.addEventListener("ended", () => {
+  vinyl.classList.remove("playing");
+  playBtn.textContent = "▶";
+  progress.value = 0;
+});
+
 
   </script>
 
