@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html>
+
 <head>
+  <!------------ PAGE TITLE ------------>
   <title>Our Little Universe</title>
 
-  <!-- CSS -->
+
+  <!------------ CSS / WEBSITE DESIGN ------------>
   <style>
+
+    /* Counter box design */
     .counter {
       background: #f5efe5;
       color: #796c5b;
@@ -15,29 +20,45 @@
       margin: 30px auto;
     }
 
+    /* Counter number design */
     .counter h1 {
       font-size: 65px;
       color: #a17d54;
     }
+
   </style>
 </head>
 
+
 <body>
 
-  <!-- HTML -->
+  <!------------ MAIN CONTENT / HTML ------------>
+
+  <!------------ DAYS SINCE WE BECAME OFFICIAL ------------>
   <div class="counter">
+
     <p>A LITTLE REMINDER OF US</p>
+
     <h2>The day our story began ♡</h2>
+
     <h1 id="days">0</h1>
-    <p>days since we became officiall</p>
+
+    <p>days since we became official</p>
+
     <p>And I'd choose to meet you all over again.</p>
+
   </div>
 
-  <!-- JavaScript -->
-  <script>
-    const firstMet = new Date("2025-01-01");
 
+  <!------------ JAVASCRIPT / COUNTER FUNCTION ------------>
+  <script>
+
+    // Date we became official
+    const firstMet = new Date("2025-11-30");
+
+    // Function to calculate the number of days
     function updateCounter() {
+
       const today = new Date();
 
       const start = Date.UTC(
@@ -56,11 +77,15 @@
         (current - start) / (1000 * 60 * 60 * 24)
       );
 
+      // Display the calculated number
       document.getElementById("days").textContent = days;
     }
 
+    // Run the counter
     updateCounter();
+
   </script>
+
 
 </body>
 </html>
