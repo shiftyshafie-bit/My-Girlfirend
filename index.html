@@ -27,15 +27,68 @@
     }
 
   </style>
+
+  /************ ANTHURIUM DESIGN ************/
+.flowers {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.flower {
+  position: absolute;
+  width: 35px;
+  opacity: 0.8;
+  animation: float 7s ease-in-out infinite;
+}
+
+/************ FLOWER POSITIONS ************/
+.f1 { top: 5%; left: 8%; width: 30px; }
+.f2 { top: 12%; right: 10%; width: 40px; }
+.f3 { top: 30%; left: 3%; width: 25px; }
+.f4 { top: 40%; right: 5%; width: 35px; }
+.f5 { top: 60%; left: 12%; width: 38px; }
+.f6 { top: 75%; right: 8%; width: 28px; }
+.f7 { top: 88%; left: 30%; width: 32px; }
+.f8 { top: 92%; right: 25%; width: 25px; }
+
+/************ FLOWING ANIMATION ************/
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(8deg);
+  }
+}
+
+.counter {
+  position: relative;
+  z-index: 1;
+}
 </head>
 
 
 <body>
 
   <!------------------------------------------------------ MAIN CONTENT / HTML ----------------------------------------------------->
+<div class="flowers">
 
+  <img src="images/Anthurium.png" class="flower f1">
+  <img src="images/Anthurium.png" class="flower f2">
+  <img src="images/Anthurium.png" class="flower f3">
+  <img src="images/Anthurium.png" class="flower f4">
+  <img src="images/Anthurium.png" class="flower f5">
+  <img src="images/Anthurium.png" class="flower f6">
+  <img src="images/Anthurium.png" class="flower f7">
+  <img src="images/Anthurium.png" class="flower f8">
+
+</div>
   <!----------------------------------------------------------- DAYS SINCE WE BECAME OFFICIAL ---------------------------------------->
-  <div class="counter">
+  
+ <div class="counter">
 
     <p>A LITTLE REMINDER OF US</p>
 
