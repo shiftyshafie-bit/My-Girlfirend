@@ -322,11 +322,97 @@
   }
 }
 
+    
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+    135deg,
+    #dce8d5,
+    #f8f5ec,
+    #e5eddf,
+    #d4e1ce
+  );
+  opacity: 1;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#lockScreen.unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lock-box {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(12px);
+  padding: 40px 30px;
+  border-radius: 25px;
+  width: 85%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(80,100,70,0.12);
+}
+
+.lock-box h1 {
+  color: #687b57;
+}
+
+.lock-box p {
+  color: #8b806f;
+}
+
+.lock-box h3 {
+  color: #657650;
+}
+
+.lock-box input {
+  padding: 13px;
+  width: 85%;
+  border: 1px solid #c5d0b9;
+  border-radius: 12px;
+  margin: 15px 0;
+  outline: none;
+  text-align: center;
+}
+
+.lock-box button {
+  background: #788b68;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.lock-box button:hover {
+  transform: scale(1.06);
+}
+
   </style>
 </head>
 
 
 <body>
+
+  <div id="lockScreen">
+  <div class="lock-box">
+    <h1>♡ Our Little Universe ♡</h1>
+    <p>A little question before you enter...</p>
+
+    <h3>What's my favourite food?</h3>
+
+    <input type="text" id="secretAnswer"
+      placeholder="Your answer...">
+
+    <button onclick="unlockWebsite()">Unlock ♡</button>
+  </div>
+</div>
    
 <div class="polaroids">
   <img src="photo1.png" class="p1">
@@ -526,6 +612,25 @@ song.addEventListener("ended", () => {
 
   </script>
 
+  
+<script>
+function unlockWebsite() {
+  const answer = document.getElementById("secretAnswer").value.trim().toLowerCase();
 
-</body>
+  if (answer === "gepuk") {
+    document.getElementById("lockScreen").classList.add("unlocked");
+  }
+}
+</script>
+
+
+  
+
+
+
+  
+
+
+
+  </body>
 </html>
