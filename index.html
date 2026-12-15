@@ -471,19 +471,19 @@
 </div>
   <!----------------------------------------------------------- DAYS SINCE WE BECAME OFFICIAL ---------------------------------------->
   
- <div class="counter">
+<div class="counter">
 
-    <p>A LITTLE REMINDER OF US</p>
+  <p>A LITTLE REMINDER OF US</p>
 
-    <h2>The Day Our Story Began ♡</h2>
+  <h2>The Day Our Story Began ♡</h2>
 
-    <h1 id="timeTogether">00 : 00 : 00</h1>
+  <h1 id="days">0</h1>
 
-      <p>Years : Months : Days</p>
+  <p>Days Since We Became Official</p>
 
-    <p>And I'd choose to meet you all over again.</p>
+  <p>And I'd choose to meet you all over again.</p>
 
-  </div>
+</div>
 <!----------------------------------------------------------- Heaer table  ---------------------------------------->
   <div class="navigation">
 
@@ -539,60 +539,49 @@
   <!------------ JAVASCRIPT / COUNTER FUNCTION ------------>
   <script>
 
-    // Date we became official
+   // Date we became official
 
-const firstMet = new Date(2025, 10, 30);
+const firstMet = new Date("2025-11-30");
 
-// Function to calculate years, months and days
+// Function to calculate the number of days
 
 function updateCounter() {
 
   const today = new Date();
 
-  let years = today.getFullYear() - firstMet.getFullYear();
+  const start = Date.UTC(
 
-  let months = today.getMonth() - firstMet.getMonth();
+    firstMet.getFullYear(),
 
-  let days = today.getDate() - firstMet.getDate();
+    firstMet.getMonth(),
 
-  if (days < 0) {
+    firstMet.getDate()
 
-    months--;
+  );
 
-    days += new Date(
+  const current = Date.UTC(
 
-      today.getFullYear(),
+    today.getFullYear(),
 
-      today.getMonth(),
+    today.getMonth(),
 
-      0
+    today.getDate()
 
-    ).getDate();
+  );
 
-  }
+  const days = Math.floor(
 
-  if (months < 0) {
+    (current - start) / (1000 * 60 * 60 * 24)
 
-    years--;
+  );
 
-    months += 12;
-
-  }
-
-  const format = (number) =>
-
-    String(number).padStart(2, "0");
-
-  document.getElementById("timeTogether").textContent =
-
-    `${format(years)} : ${format(months)} : ${format(days)}`;
+  document.getElementById("days").textContent = days;
 
 }
 
 // Run the counter
 
 updateCounter();
-
 
     
 
