@@ -16,11 +16,47 @@ const FILES_TO_CACHE = [
 
   "./manifest.json",
 
+  // App icons
+
   "./icon-192.png",
 
   "./icon-512.png",
 
-  "./18.mp3"
+  // Music
+
+  "./18.mp3",
+
+  // Anthurium
+
+  "./Anthurium.png",
+
+  // Photos
+
+  "./photo1.png",
+
+  "./photo2.png",
+
+  "./photo3.png",
+
+  "./photo4.png",
+
+  "./photo5.png",
+
+  "./photo6.png",
+
+  "./photo7.png",
+
+  "./photo8.png",
+
+  "./photo9.png",
+
+  "./photo10.png",
+
+  "./photo11.png",
+
+  "./photo12.png",
+
+  "./photo13.png"
 
 ];
 
