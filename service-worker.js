@@ -1,4 +1,4 @@
-const CACHE_NAME = "our-little-universe-v1";
+const CACHE_NAME = "our-little-universe-v2";
 
 const FILES_TO_CACHE = [
 
@@ -24,15 +24,27 @@ const FILES_TO_CACHE = [
 
 ];
 
-// Install service worker and cache files
+// Install and cache available files
 
 self.addEventListener("install", event => {
 
   event.waitUntil(
 
-    caches.open(CACHE_NAME).then(cache => {
+    caches.open(CACHE_NAME).then(async cache => {
 
-      return cache.addAll(FILES_TO_CACHE);
+      for (const file of FILES_TO_CACHE) {
+
+        try {
+
+          await cache.add(file);
+
+        } catch (error) {
+
+          console.log("Could not cache:", file);
+
+        }
+
+      }
 
     })
 
@@ -42,15 +54,15 @@ self.addEventListener("install", event => {
 
 });
 
-// Activate service worker
+// Activate new version
 
 self.addEventListener("activate", event => {
 
   event.waitUntil(
 
-    caches.keys().then(keys => {
+    caches.keys().then(keys =>
 
-      return Promise.all(
+      Promise.all(
 
         keys
 
@@ -58,9 +70,9 @@ self.addEventListener("activate", event => {
 
           .map(key => caches.delete(key))
 
-      );
+      )
 
-    })
+    )
 
   );
 
@@ -68,7 +80,7 @@ self.addEventListener("activate", event => {
 
 });
 
-// Load cached pages when offline
+// Load cached files offline
 
 self.addEventListener("fetch", event => {
 
