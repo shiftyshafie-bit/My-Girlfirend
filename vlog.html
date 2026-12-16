@@ -3,25 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Our Little Universe | Vlogs</title>
-
 <style>
-
 /* GENERAL */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     font-family: Georgia, serif;
     background: linear-gradient(135deg, #f5f6ed, #ffffff, #e8efe3);
     color: #53634e;
     min-height: 100vh;
 }
-
 /* NAVIGATION */
 header {
     display: flex;
@@ -30,35 +25,29 @@ header {
     padding: 22px 7%;
     border-bottom: 1px solid rgba(83,99,78,0.15);
 }
-
 .logo {
     font-size: 25px;
     letter-spacing: 2px;
     font-weight: bold;
 }
-
 nav {
     display: flex;
     gap: 30px;
 }
-
 nav a {
     text-decoration: none;
     color: #65735d;
     font-size: 14px;
     transition: 0.3s;
 }
-
 nav a:hover {
     color: #b19b71;
 }
-
-/* PAGE INTRO */
+/* INTRO */
 .intro {
     text-align: center;
     padding: 65px 20px 45px;
 }
-
 .intro p {
     font-size: 12px;
     letter-spacing: 4px;
@@ -66,13 +55,11 @@ nav a:hover {
     color: #a18e70;
     margin-bottom: 15px;
 }
-
 .intro h1 {
     font-size: 48px;
     font-weight: normal;
     margin-bottom: 15px;
 }
-
 .intro .description {
     font-size: 15px;
     letter-spacing: 0;
@@ -80,34 +67,25 @@ nav a:hover {
     color: #899080;
     line-height: 1.8;
 }
-
 /* VIDEO GRID */
 .video-container {
     max-width: 1250px;
     margin: auto;
     padding: 20px 6% 80px;
 }
-
 .video-grid {
-
     display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 35px 25px;
-
 }
-
 /* VIDEO CARD */
 .video-card {
     cursor: pointer;
     transition: transform 0.3s ease;
 }
-
 .video-card:hover {
     transform: translateY(-6px);
 }
-
 .thumbnail {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -116,18 +94,16 @@ nav a:hover {
     border-radius: 10px;
     background: #e4e9dd;
 }
-
 .thumbnail img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
     transition: transform 0.5s;
 }
-
 .video-card:hover .thumbnail img {
     transform: scale(1.05);
 }
-
 /* PLAY BUTTON */
 .play-button {
     position: absolute;
@@ -143,32 +119,22 @@ nav a:hover {
     align-items: center;
     font-size: 20px;
     color: #65735d;
-    transition: 0.3s;
 }
-
-.video-card:hover .play-button {
-    background: white;
-    transform: translate(-50%, -50%) scale(1.12);
-}
-
 /* VIDEO INFORMATION */
 .video-info {
     padding: 14px 3px;
 }
-
 .video-info h3 {
     font-size: 17px;
     font-weight: normal;
     margin-bottom: 7px;
     color: #53634e;
 }
-
 .video-info p {
     font-size: 12px;
     color: #9a9c8e;
     letter-spacing: 1px;
 }
-
 /* VIDEO PLAYER */
 .video-player {
     display: none;
@@ -180,22 +146,18 @@ nav a:hover {
     align-items: center;
     padding: 20px;
 }
-
 .video-player.active {
     display: flex;
 }
-
 .player-content {
     width: 90%;
     max-width: 900px;
     position: relative;
 }
-
 .player-content video {
     width: 100%;
     border-radius: 10px;
 }
-
 .close-button {
     position: absolute;
     top: -40px;
@@ -206,7 +168,6 @@ nav a:hover {
     background: none;
     border: none;
 }
-
 /* FOOTER */
 footer {
     text-align: center;
@@ -215,226 +176,145 @@ footer {
     color: #a1a391;
     border-top: 1px solid rgba(83,99,78,0.12);
 }
-
-/* MOBILE */
+/* TABLET */
 @media (max-width: 800px) {
     .video-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
     nav {
         gap: 13px;
     }
-
     nav a {
         font-size: 12px;
     }
 }
-
+/* MOBILE */
 @media (max-width: 550px) {
     header {
         flex-direction: column;
         gap: 18px;
     }
-
     .video-grid {
         grid-template-columns: 1fr;
     }
-
     .intro h1 {
         font-size: 38px;
     }
 }
-
 </style>
 </head>
-
 <body>
-
 <!-- NAVIGATION -->
 <header>
-
     <div class="logo">Vlogs</div>
-
     <nav>
         <a href="index.html">Home</a>
         <a href="index.html#about">About</a>
         <a href="vlog.html">Vlogs</a>
     </nav>
-
 </header>
-
-
 <!-- INTRO -->
 <section class="intro">
-
     <p>Our memories, together</p>
-
-    <h1>The Vlogs </h1>
-
+    <h1>The Vlogs</h1>
     <p class="description">
         Little moments, big memories.
         A collection of our vlogs together.
     </p>
-
 </section>
-
-
 <!-- VIDEO COLLECTION -->
 <section class="video-container">
-
     <div class="video-grid">
-
         <!-- VIDEO 1 -->
         <div class="video-card"
-        onclick="openVideo('videos/video1.mp4')">
-
+             onclick="openVideo('videos/video1.mp4')">
             <div class="thumbnail">
                 <img src="1stvlog.JPEG" alt="Video 1">
                 <div class="play-button">▶</div>
             </div>
-
             <div class="video-info">
                 <h3>Football Boot Hunting!</h3>
                 <p>15 June 2026</p>
             </div>
-
         </div>
-
-
         <!-- VIDEO 2 -->
         <div class="video-card"
-        onclick="openVideo('videos/video2.mp4')">
-
+             onclick="openVideo('videos/video2.mp4')">
             <div class="thumbnail">
                 <img src="2ndvlog.JPEG" alt="Video 2">
                 <div class="play-button">▶</div>
             </div>
-
             <div class="video-info">
                 <h3>Fishing Vlog with Friends!</h3>
                 <p>2 July 2026</p>
             </div>
-
         </div>
-
-
         <!-- VIDEO 3 -->
         <div class="video-card"
-        onclick="openVideo('videos/video3.mp4')">
-
+             onclick="openVideo('videos/video3.mp4')">
             <div class="thumbnail">
                 <img src="3rdvlog.JPEG" alt="Video 3">
                 <div class="play-button">▶</div>
             </div>
-
             <div class="video-info">
                 <h3>Larping Nikah</h3>
                 <p>15 July 2026</p>
             </div>
-
         </div>
-
+        <!-- VIDEO 4 -->
         <div class="video-card"
-
-     onclick="openVideo('videos/video4.mp4')">
-
-    <div class="thumbnail">
-
-        <img src="4thvlog.JPEG" alt="Vlog 4">
-
-        <div class="play-button">▶</div>
-
+             onclick="openVideo('videos/video4.mp4')">
+            <div class="thumbnail">
+                <img src="4thvlog.JPEG" alt="Vlog 4">
+                <div class="play-button">▶</div>
+            </div>
+            <div class="video-info">
+                <h3>Day 1 in Ireland 🇮🇪</h3>
+                <p>15 December 2026</p>
+            </div>
+        </div>
     </div>
-
-    <div class="video-info">
-
-        <h3>Day 1 in Ireland 🇮🇪</h3>
-
-        <p>15 December 2026</p>
-
-    </div>
-
-</div>
-
-        
-
-
-        
-
-
-        
-
-
-        
-
 </section>
-
-
 <!-- VIDEO PLAYER -->
 <div class="video-player" id="videoPlayer">
-
     <div class="player-content">
-
         <button class="close-button"
-        onclick="closeVideo()">×</button>
-
-        <video id="mainVideo" controls>
+                onclick="closeVideo()">×</button>
+        <video id="mainVideo" controls playsinline>
             Your browser does not support video playback.
         </video>
-
     </div>
-
 </div>
-</div>
-    
-
-
 <!-- FOOTER -->
 <footer>
     Made with love ♡ | Our Little Universe
 </footer>
-
-
 <script>
-
 /* OPEN VIDEO */
 function openVideo(videoSource) {
-
     const player = document.getElementById("videoPlayer");
     const video = document.getElementById("mainVideo");
-
     video.src = videoSource;
     player.classList.add("active");
-
-    video.play();
-
+    video.play().catch(function(error) {
+        console.log("Video playback error:", error);
+    });
 }
-
 /* CLOSE VIDEO */
 function closeVideo() {
-
     const player = document.getElementById("videoPlayer");
     const video = document.getElementById("mainVideo");
-
     video.pause();
     video.removeAttribute("src");
     video.load();
-
     player.classList.remove("active");
-
 }
-
 /* CLOSE WHEN CLICKING OUTSIDE */
 document.getElementById("videoPlayer").addEventListener("click", function(e) {
-
     if (e.target === this) {
         closeVideo();
     }
-
 });
-
 </script>
-
 </body>
 </html>
