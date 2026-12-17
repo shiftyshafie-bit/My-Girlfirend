@@ -673,21 +673,13 @@ function unlockWebsite() {
 
 if ("serviceWorker" in navigator) {
 
-  window.addEventListener("load", function() {
+  navigator.serviceWorker.getRegistrations().then(function(registrations) {
 
-    navigator.serviceWorker.register("./service-worker.js")
+    registrations.forEach(function(registration) {
 
-      .then(function() {
+      registration.unregister();
 
-        console.log("Our Little Universe is ready offline!");
-
-      })
-
-      .catch(function(error) {
-
-        console.log("Service Worker failed:", error);
-
-      });
+    });
 
   });
 
