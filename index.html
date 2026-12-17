@@ -647,26 +647,22 @@ song.addEventListener("ended", () => {
   </script>
 
   <script>
-
 function unlockWebsite() {
-
   const answer = document.getElementById("secretAnswer").value.trim().toLowerCase();
-
   if (answer === "gepuk") {
-
+    sessionStorage.setItem("websiteUnlocked", "true");
     document.getElementById("lockScreen").classList.add("unlocked");
-
     setTimeout(function() {
-
       document.getElementById("letterScreen").classList.add("show");
-
     }, 1200);
-
   }
-
 }
-
-
+// Remember unlock when returning to the homepage
+window.addEventListener("DOMContentLoaded", function() {
+  if (sessionStorage.getItem("websiteUnlocked") === "true") {
+    document.getElementById("lockScreen").style.display = "none";
+  }
+});
 </script>
 
 <script>
