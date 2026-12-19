@@ -1,4 +1,4 @@
-const CACHE_NAME = “our-little-universe-v3”;
+const CACHE_NAME = “our-little-universe-v4”;
 
 const FILES_TO_CACHE = [
 “./”,
@@ -27,6 +27,7 @@ const FILES_TO_CACHE = [
 “./photo13.png”
 ];
 
+// Install new cache
 self.addEventListener(“install”, event => {
 event.waitUntil(
 caches.open(CACHE_NAME).then(async cache => {
@@ -43,6 +44,7 @@ console.log(“Could not cache:”, file);
 self.skipWaiting();
 });
 
+// Activate new version and delete old caches
 self.addEventListener(“activate”, event => {
 event.waitUntil(
 caches.keys().then(keys =>
@@ -57,6 +59,7 @@ keys
 self.clients.claim();
 });
 
+// Fetch latest HTML pages
 self.addEventListener(“fetch”, event => {
 if (event.request.method !== “GET”) return;
 
@@ -64,7 +67,6 @@ const url = new URL(event.request.url);
 
 if (url.origin !== self.location.origin) return;
 
-// Always check the latest version of HTML pages first
 if (
 event.request.mode === “navigate” ||
 url.pathname.endsWith(”.html”) ||
@@ -75,11 +77,11 @@ fetch(event.request)
 .then(response => {
 if (response.ok) {
 const copy = response.clone();
-caches.open(CACHE_NAME).then(cache => {
-cache.put(event.request, copy);
-});
-}
 
+        caches.open(CACHE_NAME).then(cache => {
+          cache.put(event.request, copy);
+        });
+      }
       return response;
     })
     .catch(() => caches.match(event.request))
