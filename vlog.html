@@ -77,15 +77,19 @@ nav a:hover {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 35px 25px;
+    align-items: start;
 }
 /* VIDEO CARD */
 .video-card {
+    width: 100%;
+    min-width: 0;
     cursor: pointer;
     transition: transform 0.3s ease;
 }
 .video-card:hover {
     transform: translateY(-6px);
 }
+/* THUMBNAIL */
 .thumbnail {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -179,7 +183,7 @@ footer {
 /* TABLET */
 @media (max-width: 800px) {
     .video-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     nav {
         gap: 13px;
@@ -265,7 +269,7 @@ footer {
         <div class="video-card"
              onclick="openVideo('videos/video4.mp4')">
             <div class="thumbnail">
-                <img src="4thvlog.JPEG" alt="Vlog 4">
+                <img src="4thvlog.JPEG" alt="Video 4">
                 <div class="play-button">▶</div>
             </div>
             <div class="video-info">
@@ -273,12 +277,11 @@ footer {
                 <p>15 December 2026</p>
             </div>
         </div>
-    </div>
-    <!-- VIDEO 5 -->
+        <!-- VIDEO 5 -->
         <div class="video-card"
              onclick="openVideo('videos/video5.mp4')">
             <div class="thumbnail">
-                <img src="5thvlog.jpeg" alt="Vlog 5">
+                <img src="5thvlog.jpeg" alt="Video 5">
                 <div class="play-button">▶</div>
             </div>
             <div class="video-info">
