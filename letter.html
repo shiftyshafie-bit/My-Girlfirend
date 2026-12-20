@@ -31,6 +31,7 @@ header {
   font-size: 13px;
   letter-spacing: 2px;
 }
+/* Envelope */
 .envelope-container {
   position: relative;
   margin-top: 150px;
@@ -88,7 +89,7 @@ header {
   letter-spacing: 2px;
   font-size: 13px;
 }
-/* Letter */
+/* Small letter inside envelope */
 .letter {
   position: absolute;
   width: 240px;
@@ -108,7 +109,7 @@ header {
   font-size: 27px;
   color: #94775b;
 }
-/* Open state */
+/* Envelope open animation */
 .envelope-container.open .envelope::before {
   transform: rotateX(180deg);
   z-index: 1;
@@ -120,7 +121,7 @@ header {
   transform: translateY(-110px);
   height: 200px;
 }
-/* Dark overlay */
+/* Dark blurred background */
 .overlay {
   position: fixed;
   inset: 0;
@@ -142,6 +143,7 @@ header {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
+/* Full letter */
 .full-letter {
   background: #fffaf0;
   width: 88%;
@@ -171,6 +173,7 @@ header {
   font-size: 14px;
   line-height: 2;
 }
+/* Close button */
 .close {
   position: absolute;
   top: 12px;
@@ -180,127 +183,121 @@ header {
   font-size: 25px;
   color: #94775b;
   cursor: pointer;
+  z-index: 5;
 }
+/* Signature */
 .signature {
   font-family: 'Great Vibes', cursive;
   font-size: 30px;
   text-align: right;
   margin-top: 35px;
 }
-
-  #homeButton {
-
+/* Home button */
+#homeButton {
   display: none;
-
   margin: 25px auto;
-
   padding: 12px 25px;
-
   background: #a7b49a;
-
   color: white;
-
   border: none;
-
   border-radius: 25px;
-
   font-size: 16px;
-
   cursor: pointer;
-
   font-family: inherit;
-
+  transition: 0.3s;
+}
+#homeButton:hover {
+  background: #899a7d;
 }
 </style>
 </head>
 <body>
 <header>OUR LITTLE UNIVERSE ♡</header>
 <div class="subtitle">A LITTLE SOMETHING FOR YOU</div>
+<!-- Envelope -->
 <div class="envelope-container" id="envelope" onclick="openLetter()">
   <div class="envelope">
-<div class="letter">
-  <div class="letter-title">For you ♡</div>
-</div>
-<div class="heart">♥</div>
+    <div class="letter">
+      <div class="letter-title">For you ♡</div>
+    </div>
+    <div class="heart">♥</div>
   </div>
   <div class="envelope-label">
     YOU HAVE A LETTER ♡
   </div>
 </div>
+<!-- Dark overlay and full letter -->
 <div class="overlay" id="overlay">
   <div class="full-letter">
-<button class="close" onclick="closeLetter()">×</button>
-<h2>My Love ♡</h2>
-<p>
-  Dear Sayang,
-  <br><br>
-  Where do I even start? I look back at these last couple of days 
-  and just think, why me? How have I been so blessed to have someone 
-  as loving and passionate as you?
-  <br><br>
-  People often don’t get to see the side of me that you do. That really
-  makes you so special. I would always choose you, regardless of what you 
-  are or how you are. I would also like to admit that I’ve fallen deeply 
-  in love with you on another level.
-  <br><br>
-  As I’ve said before, being in Dublin has really opened my eyes to the 
-  person you are. Mashallah, I am so lucky. The way you took care of me, 
-  cooked for me and spoke to me so softly meant more than you could ever imagine. 
-  I’m genuinely so lucky to have experienced that with you.
-  <br><br>
-  Not a single second did I feel bored being with you. The fact that we went on 
-  a full day trip to Glendalough, six hour hike, and you still came back and cooked for me. 
-  Meanwhile, all I did was shower, change and rest, yet you were still trying your best to 
-  make everything easier for me.
-  <br><br>
-  You always ask me why I choose you. THIS IS LITERALLY THE REASON WHY. The love, support 
-  and care you’ve given me are things I genuinely needed, especially after going through 
-  so much on my own over the past three months.
-  <br><br>
-  Seeing you walk back after leaving me at the coach today really broke my heart. 
-  I don’t think you realise how much that moment meant to me.
-
-  I really hope to see you again, sayang. Wishing you the best holiday with your friends. 
-  Make the most of it and enjoy every moment. Moments like these don’t come around all the time.
-
-  I will always choose you and I will always love you.
-
-  Till we meet again. ❤️
-    
-</p>
-<div class="signature">
-  Forever yours ♡
-</div>
+    <button class="close" onclick="closeLetter()">×</button>
+    <h2>My Love ♡</h2>
+    <p>
+      Dear Sayang,
+      <br><br>
+      Where do I even start? I look back at these last couple of days 
+      and just think, why me? How have I been so blessed to have someone 
+      as loving and passionate as you?
+      <br><br>
+      People often don’t get to see the side of me that you do. That really
+      makes you so special. I would always choose you, regardless of what you 
+      are or how you are. I would also like to admit that I’ve fallen deeply 
+      in love with you on another level.
+      <br><br>
+      As I’ve said before, being in Dublin has really opened my eyes to the 
+      person you are. Mashallah, I am so lucky. The way you took care of me, 
+      cooked for me and spoke to me so softly meant more than you could ever imagine. 
+      I’m genuinely so lucky to have experienced that with you.
+      <br><br>
+      Not a single second did I feel bored being with you. The fact that we went on 
+      a full day trip to Glendalough, six hour hike, and you still came back and cooked for me. 
+      Meanwhile, all I did was shower, change and rest, yet you were still trying your best to 
+      make everything easier for me.
+      <br><br>
+      You always ask me why I choose you. THIS IS LITERALLY THE REASON WHY. The love, support 
+      and care you’ve given me are things I genuinely needed, especially after going through 
+      so much on my own over the past three months.
+      <br><br>
+      Seeing you walk back after leaving me at the coach today really broke my heart. 
+      I don’t think you realise how much that moment meant to me.
+      <br><br>
+      I really hope to see you again, sayang. Wishing you the best holiday with your friends. 
+      Make the most of it and enjoy every moment. Moments like these don’t come around all the time.
+      <br><br>
+      I will always choose you and I will always love you.
+      <br><br>
+      Till we meet again. ❤️
+    </p>
+    <div class="signature">
+      Forever yours ♡
+    </div>
   </div>
 </div>
+<!-- Back to home button -->
+<button id="homeButton" onclick="goHome()">
+  ♡ Back to Home ♡
+</button>
 <script>
 function openLetter() {
   const envelope = document.getElementById("envelope");
   const overlay = document.getElementById("overlay");
+  // Hide home button while letter is opening
+  document.getElementById("homeButton").style.display = "none";
   envelope.classList.add("open");
   setTimeout(() => {
     overlay.classList.add("active");
   }, 900);
 }
 function closeLetter() {
-
-  document.getElementById("letterOverlay").classList.remove("show");
-
+  // Close the full letter
+  document.getElementById("overlay").classList.remove("active");
+  // Close the envelope animation
+  document.getElementById("envelope").classList.remove("open");
+  // Show the home button
   document.getElementById("homeButton").style.display = "block";
-
 }
-
-  function goHome() {
-
+function goHome() {
   window.location.href = "index.html";
-
 }
 </script>
-
-  <button id="homeButton" onclick="goHome()">
-
-  ♡ Back to Home ♡
-
-</button>
 </body>
 </html>
